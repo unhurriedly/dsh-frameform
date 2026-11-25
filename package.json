@@ -1,0 +1,22 @@
+{
+  "name": "dsh-frameform",
+  "version": "1.0.0",
+  "description": "Frameform motion studio for DeepSeek Harness",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "private": true,
+  "files": ["ASSETS.md", "index.js", "client.js", "client.studio.js", "build-client.mjs", "cordis.patch.yml", "icon.svg", "locale", "studio", "source"],
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-layout", "@deepseek-ai/dsh-client-ui-sidebar", "@deepseek-ai/dsh-client-locale"]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+aside h2 { margin-bottom: 12px; }
+#addScene, #emptyAdd {
+  min-height: 38px; padding: 6px 14px; border-radius: 5px; font-weight: 650;
+}
+#addScene { flex: none; margin-bottom: 15px; border: 1px solid #65794b; background: #293221; color: var(--acid); }
+#emptyAdd { background: var(--acid); color: #192011; }
+#cards { min-width: 0; padding: 4px; margin: -4px; }
+.scene-entry { position: relative; min-width: 0; }
+.scene-entry > .card { display: block; width: 100%; }
+.scene-entry .cardmeta { gap: 5px; flex-wrap: wrap; }
+.scene-entry .cardmeta strong { overflow-wrap: anywhere; }
+.scene-entry.dragging { opacity: .55; }
+.scene-entry.drag-over { outline: 2px dashed var(--acid); outline-offset: 1px; border-radius: 6px; }
+.entry-tools { display: flex; justify-content: flex-end; gap: 4px; padding-top: 4px; }
+.entry-tools button, #libraryClose {
+  display: grid; place-items: center; min-width: 32px; height: 30px;
+  border: 1px solid var(--line); border-radius: 4px; color: #d4d9cf; background: #242623;
+}
+.entry-tools button:hover:not(:disabled), #libraryClose:hover { border-color: #78816f; }
+.entry-tools button:last-child:hover:not(:disabled) { color: #ffc4b7; border-color: #875b51; }
+.entry-tools button:disabled, .project-empty button:disabled { opacity: .45; cursor: not-allowed; }
+#rail { overflow-x: auto; }
+#rail button { min-width: 28px; }
+#emptyStage, .project-placeholder { display: none; }
+.project-empty #art, .project-empty .inspector fieldset, .project-empty #reset,
+.project-empty #ruler, .project-empty #track, .project-empty #rail { display: none; }
+.project-empty #emptyStage { display: grid; justify-items: center; align-content: center; gap: 14px; text-align: center; }
+#emptyStage strong { font-size: 18px; }
+.project-empty .project-placeholder {
+  display: block; margin: 12px 0 0; padding: 12px; border: 1px dashed #44483f;
+  border-radius: 4px; font-size: 12px; color: #b3b8ae;
+}
+#library {
+  width: min(810px, calc(100% - 32px)); max-height: calc(100dvh - 40px); padding: 0;
+  color: inherit; background: var(--panel); border: 1px solid #4c5148; border-radius: 8px;
+  box-shadow: 0 20px 80px #0009;
+}
+#library[open] { display: flex; flex-direction: column; }
+#library::backdrop { background: #080a09c9; }
+.library-head { display: flex; flex: none; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+.library-head h2 { margin: 6px 0 0; }
+#libraryClose { height: 38px; width: 38px; font-size: 23px; }
+#libraryGrid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,170px),1fr)); gap: 12px; padding: 18px; overflow: auto; overscroll-behavior: contain; }
+.library-tile { display: flex; flex-direction: column; min-width: 0; overflow: hidden; padding: 0; border: 1px solid #40443b; border-radius: 5px; text-align: left; background: #242623; }
+.library-tile:hover, .library-tile:focus-visible { border-color: var(--acid); }
+.library-tile > canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.library-tile > span { display: grid; gap: 3px; padding: 9px 11px; overflow-wrap: anywhere; }
+.library-tile small { color: #b3b8ae; }
+.library-tile { position:relative; }
+.library-tile[aria-pressed=true] { border-color:var(--acid); background:#303925; }
+.library-tile::after { content:attr(data-order); position:absolute; top:8px; right:8px; width:21px; height:21px; display:grid; place-items:center; border:1px solid #adb1a8; border-radius:4px; background:#1b1e1be8; color:#1b2117; font:700 12px monospace; }
+.library-tile[aria-pressed=true]::after { background:var(--acid); border-color:var(--acid); }
+.library-foot { display:flex; flex:none; align-items:center; gap:14px; padding:10px 16px; border-top:1px solid var(--line); }
+#pickedCount { color:var(--muted); font-size:12px; } #pickAll { min-height:40px; } #addPicked { margin-left:auto; min-height:40px; }
+@media (max-width: 760px) {
+  #addScene { align-self: flex-start; }
+  .scene-entry { flex: 0 0 148px; }
+  .entry-tools { justify-content: space-between; }
+  .entry-tools button, #libraryClose { min-width: 44px; height: 44px; }
+  #addScene, #emptyAdd { min-height: 44px; }
+  #library { width: calc(100% - 20px); max-height: calc(100dvh - 20px); }
+  .library-head { padding: 12px 14px; }
+  #libraryGrid { grid-template-columns: repeat(auto-fill,minmax(min(100%,124px),1fr)); padding: 12px; gap: 8px; }
+}
