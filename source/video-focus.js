@@ -2,6 +2,7 @@
   'use strict';
   const poster = new Image();
   poster.src = '__FOCUS_POSTER_DATA__';
+  window.focusPoster = poster;
   const font = '-apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", Arial, sans-serif';
   const clamp = x => Math.max(0, Math.min(1, x));
   function reveal(t, start, end) {

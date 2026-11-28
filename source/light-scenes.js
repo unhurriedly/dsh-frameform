@@ -17,14 +17,16 @@
     const k=Math.max(w/iw,h/ih);
     g.drawImage(img,(iw-w/k)/2,(ih-h/k)/2,w/k,h/k,0,0,w,h); return true;
   }
-let refCanvas=null;
-  // Reference cards keep their own animation: re-render them each frame into the stage box.
-  function drawRef(g,ref,t,x,y,w,h){
-    const aspect=w/h,W=aspect>=1?960:Math.round(960*aspect),H=aspect>=1?Math.round(960/aspect):960;
-    refCanvas=refCanvas||document.createElement('canvas');
-    if(refCanvas.width!==W||refCanvas.height!==H){refCanvas.width=W;refCanvas.height=H}
-    try{window.MotionEngine.draw(refCanvas,ref,clamp(t))}catch(_){return}
-    g.drawImage(refCanvas,x,y,w,h);
+// A referenced stage shows only the other card's material, never its layout.
+  function drawMedia(g,m,t,x,y,w,h){
+    const clip=m.clip;
+    if(clip&&Array.isArray(clip.frames)&&clip.frames.length){
+      const fps=clip.fps>0?clip.fps:24,d=clip.duration>0?clip.duration:clip.frames.length/fps;
+      const f=clip.frames[Math.min(clip.frames.length-1,Math.max(0,Math.floor(((t*d)%d)*fps)))];
+      if(f){g.save();g.translate(x,y);image(g,f,w,h);g.restore();return}
+    }
+    const src=m.poster||m.image;
+    if(src){g.save();g.translate(x,y);image(g,src,w,h);g.restore()}
   }
   // A cast-iron bell: a continuous arched handle, an enamel body and a stamped plate.
   function bell(g,x,y,scale) {
@@ -87,9 +89,11 @@ let refCanvas=null;
     for(let j=0;j<visible;j++){const i=j+start;text(g,names[i],left,cy+(j-(visible-1)/2)*fs*1.55,fs,i===ix?(c.color||'#222421'):'#afb2ad',c.weight||600,label)}
     const aspect=w/h,bw=Math.min(cw,h*.72*aspect),bh=bw/aspect,bx=cx-bw/2,by=cy-bh/2;
     g.save();g.beginPath();g.roundRect(bx,by,bw,bh,14);g.clip();
-    const ref=c.stageRefs?.[ix];
-    if(ref)drawRef(g,ref,beat,bx,by,bw,bh);
-    else{g.fillStyle='#e7e8e6';g.fillRect(bx,by,bw,bh);image(g,c.stageImages?.[ix],bw,bh)}
+    const media=c.stageMedia?.[ix],linked=!!(c.stageLinks&&Object.prototype.hasOwnProperty.call(c.stageLinks,ix));
+    if(media)drawMedia(g,media,beat,bx,by,bw,bh);
+    else{g.fillStyle='#e7e8e6';g.fillRect(bx,by,bw,bh);
+      if(linked&&!c.stageImages?.[ix]){g.save();g.fillStyle='#9aa09a';g.textAlign='center';g.font=`500 ${Math.max(15,24*r)}px ${CardFonts.family(g,font,false)}`;g.fillText('该分镜暂无图片素材',bx+bw/2,by+bh/2);g.restore()}
+      else image(g,c.stageImages?.[ix],bw,bh)}
     g.restore();
   }
   function summary(g,c,t,w,h,r){
