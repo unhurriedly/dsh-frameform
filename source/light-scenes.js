@@ -70,14 +70,16 @@
     if(size>0 && typeof window.drawStoryLogo==='function') { g.save();window.drawStoryLogo(g,c,key,x,y,size);g.restore(); }
   }
   function stages(g,c,t,w,h,r) {
-    const {left,cx,cy,cw,label}=grid(w,h),names=String(c.text||'思考/查看参考/制作设计').split(/[\/／\r\n]+/).map(s=>s.trim()).filter(Boolean);
-    const ix=t<.30?0:t<.64?1:2, fs=Math.min(55*r,label*.24);
-    g.save();g.globalAlpha*=1-step(t,.87,1);
-    for(let i=0;i<3;i++)text(g,names[i]||['思考','查看参考','制作设计'][i],left,cy+(i-1)*fs*1.55,fs,ix===i?(c.color||'#222421'):'#afb2ad',c.weight||600,label);
-    g.restore();
-    if(t<.36){for(let i=0;i<2;i++){const a=step(t,i*.06,.20+i*.06)*(1-step(t,.28,.36));if(!a)continue;g.save();g.globalAlpha*=a;g.translate(cx+(i-.5)*cw*.48,cy);g.scale(.88+.12*a,a);shape(g,-cw*.22,-cw*.16,cw*.44,cw*.32,10);g.fillStyle=i?'#d3d5d2':'#e1e3e0';g.fill();g.restore();}}
-    if(t>.27&&t<.70){const rw=(cw-24)/3;for(let i=0;i<3;i++)reference(g,i,c.refs?.[i],cx-cw/2+i*(rw+12),cy-cw*.21,rw,cw*.42,step(t,.27+i*.04,.41+i*.04)*(1-step(t,.62,.70)));}
-    const a=step(t,.64,.78);if(a){g.save();g.globalAlpha*=a;web(g,c.design,cx,cy+14*(1-a),cw*(.92+.08*a));g.restore();}
+    const {left,cx,cy,cw,label}=grid(w,h), names=MotionEngine.stageLabels(c.text), count=names.length;
+    if(!count)return;
+    const ix=Math.min(count-1,Math.floor(t*count)), beat=t*count-ix;
+    const visible=Math.min(count,7),start=Math.max(0,Math.min(count-visible,ix-Math.floor(visible/2)));
+    const fs=Math.min(55*r,label*.24,h*.76/(visible*1.55));
+    for(let j=0;j<visible;j++){const i=j+start;text(g,names[i],left,cy+(j-(visible-1)/2)*fs*1.55,fs,i===ix?(c.color||'#222421'):'#afb2ad',c.weight||600,label)}
+    const enter=step(beat,0,.22),exit=ix===count-1?0:step(beat,.83,1);
+    g.save();g.globalAlpha*=enter*(1-exit);g.translate(cx,cy+14*(1-enter));g.scale(.92+.08*enter,.92+.08*enter);
+    const ch=cw*9/16;shape(g,-cw/2,-ch/2,cw,ch,14);g.fillStyle='#e7e8e6';g.fill();g.clip();g.translate(-cw/2,-ch/2);
+    image(g,c.stageImages?.[ix],cw,ch);g.restore();
   }
   function summary(g,c,t,w,h,r){
     const {cx,cy,cw}=grid(w,h), rows=String(c.bullets??'完成响应式首页设计\n整合训练内容与视觉系统').split(/\r?\n/).map(s=>s.replace(/^\s*[-•]\s*/, '').trim()).filter(Boolean);

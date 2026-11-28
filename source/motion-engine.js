@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const presets = [
-    { name: '斜向入场', text: 'OttoPlex Harness', color: '#242424', bg: '#ffffff', size: 96, weight: 600, duration: 4, kind: 'diagonal' },
+    { name: '标题入场', text: 'OttoPlex Harness', color: '#242424', bg: '#ffffff', size: 96, weight: 600, duration: 4, kind: 'diagonal' },
     { name: '色块揭幕', text: 'COLOR SHIFT', color: '#fff5dc', bg: '#bd3524', size: 160, weight: 900, duration: 3, kind: 'reveal' },
     { name: '字距呼吸', text: 'BREATHE', color: '#104c45', bg: '#cfe9ca', size: 146, weight: 400, duration: 5, kind: 'breathe' },
     { name: '波形跃动', text: 'Frequency', color: '#f3ff5b', bg: '#34319b', size: 156, weight: 700, duration: 4, kind: 'wave' }
@@ -38,8 +38,13 @@
       ctx.font = `${c.weight} ${size}px ${CardFonts.family(ctx,'-apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif')}`;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
+      const byWord = c.kind === 'diagonal' && (!c.textEffect || c.textEffect === 'diagonal');
+      const words = text.match(/\S+/gu) || [], tints = c.tokenColors || {};
+      let colorIndex = -1, afterSpace = true;
+      let wordIndex = 0;
+      const wordCount = byWord ? (text.match(/\S+/gu) || []).length : 0;
       const rows = text.split(/\r\n?|\n/).map(line => {
-        const glyphs = splitter ? Array.from(splitter.segment(line), g => g.segment) : Array.from(line);
+        const glyphs = byWord ? (line.match(/\S+|\s+/gu) || []) : splitter ? Array.from(splitter.segment(line), g => g.segment) : Array.from(line);
         const widths = glyphs.map(g => ctx.measureText(g).width);
         return { glyphs, widths, width: widths.reduce((sum, n) => sum + n, 0) };
       });
@@ -101,10 +106,17 @@
           ctx.clip();
         }
         ctx.fillStyle = c.color;
+        afterSpace = true;
         r.glyphs.forEach((glyph, i) => {
           let dx = 0, dy = 0;
+          if (/\S/u.test(glyph)) {
+            if (afterSpace) colorIndex++;
+            afterSpace = false;
+            ctx.fillStyle = tints[words[colorIndex]] || c.color;
+          } else afterSpace = true;
           if (effect === 'diagonal') {
-            const delay = .21 * i / Math.max(1, r.glyphs.length - 1);
+            if (!/\S/u.test(glyph)) { x += r.widths[i]; return; }
+            const delay = .21 * wordIndex++ / Math.max(1, wordCount - 1);
             const enter = ease((t - delay) / .27);
             const exit = clamp((t - .72) / .28) ** 2;
             const travel = (1 - enter) * size * 1.15;

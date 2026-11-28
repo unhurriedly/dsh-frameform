@@ -1,6 +1,6 @@
 {
   "name": "dsh-frameform",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Frameform motion studio for DeepSeek Harness",
   "type": "module",
   "exports": {

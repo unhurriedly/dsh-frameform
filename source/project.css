@@ -62,3 +62,13 @@ aside h2 { margin-bottom: 12px; }
   .library-head { padding: 12px 14px; }
   #libraryGrid { grid-template-columns: repeat(auto-fill,minmax(min(100%,124px),1fr)); padding: 12px; gap: 8px; }
 }
+
+/* Per-word colours for the title card */
+#tokenColors{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+#tokenColors .fieldhint{margin:0 0 10px;font-size:11px;line-height:1.5;color:#9aa093}
+#tokenRows{display:grid;gap:6px;max-height:168px;overflow:auto}
+.tokenrow{display:flex;align-items:center;gap:6px}
+.tokenword{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#dfe3d9}
+.tokenrow .picker{flex:0 0 96px;height:30px}
+.tokenrow button{width:26px;height:30px;border:1px solid var(--line);border-radius:4px;background:#242623;color:#b9beb2}
+#clearTokens{font-size:11px;color:#a9afa3;text-decoration:underline}

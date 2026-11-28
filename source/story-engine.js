@@ -1,7 +1,7 @@
 (() => {
   const original = window.MotionEngine;
   const rows = [
-    ['斜向入场','OttoPlex Harness',4,'入场|停留|出场'],
+    ['标题入场','OttoPlex Harness',4,'入场|停留|出场'],
     null, // Retired scene ID; keep the remaining scene IDs stable.
     ['粒子聚盘','',3,'粒子扩散|圆盘成形|收束'],
     ['标志与标题','Codex will help you',3,'缩放|标题入场|停留'],
@@ -28,16 +28,34 @@
     t=animationTime(c,t);
     if(c.scene<=2)return original.draw(canvas,c,c.scene===2?Math.min(1,t*1.08):t);
     const g=canvas.getContext('2d'),scale=Math.min(canvas.width,canvas.height)/1080,w=canvas.width/scale,h=canvas.height/scale;g.save();try{g.setTransform(scale,0,0,scale,0,0);g.fillStyle=c.bg;g.fillRect(0,0,w,h);if(c.image?.naturalWidth){const im=c.image,f=Math.max(w/im.naturalWidth,h/im.naturalHeight);g.drawImage(im,(w-im.naturalWidth*f)/2,(h-im.naturalHeight*f)/2,im.naturalWidth*f,im.naturalHeight*f)}(c.scene===12?window.drawVideoFocus:c.scene<=7?window.drawDarkScene:window.drawLightScene)(g,c,Math.min(1,Math.max(0,t)),w,h,clock)}finally{g.restore()}}
+  function stageLabels(text){
+    return String(text ?? '').split(/[\\/／＼\r\n]+/u).map(s=>s.trim()).filter(Boolean);
+  }
+  function phaseKey(c){
+    return c.scene===8 ? 'stages'+(stageLabels(c.text).length||1) : (c.textEffect||'base');
+  }
   function nativeBounds(c){
+    if(c.scene===8){const n=stageLabels(c.text).length||1;return Array.from({length:n-1},(_,i)=>(i+1)/n)}
     if(c.scene===1)return c.textEffect==='fly'?[.19,.81]:c.textEffect==='zoom'?[.34,.68]:[.48,.72];
     if(c.scene===7)return [.60,1-.3/c.duration];
-    return ({3:[.31,.68],4:[.17,.94],5:[.27,.83],6:[.38,.88],8:[.30,.64],9:[.43,.70],10:[.15,.43],11:[.37,.89],12:[.18,.60]})[c.scene] || [1/3,2/3];
+    return ({3:[.31,.68],4:[.17,.94],5:[.27,.83],6:[.38,.88],9:[.43,.70],10:[.15,.43],11:[.37,.89],12:[.18,.60]})[c.scene] || [1/3,2/3];
   }
-  function phaseBounds(c){return c.phaseTiming?.[c.textEffect||'base'] || nativeBounds(c)}
+  function phaseBounds(c){
+    const stored=c.phaseTiming?.[phaseKey(c)], native=nativeBounds(c);
+    return Array.isArray(stored)&&stored.length===native.length?stored:native;
+  }
+  // Piecewise-linear retiming between the native and the adjusted boundaries.
   function animationTime(c,t){
-    if(!c.phaseTiming?.[c.textEffect||'base'])return t;
-    const [a,b]=phaseBounds(c),[x,y]=nativeBounds(c);
-    return t<a?t*x/a:t<b?x+(t-a)*(y-x)/(b-a):y+(t-b)*(1-y)/(1-b);
+    const stored=c.phaseTiming?.[phaseKey(c)],native=nativeBounds(c);
+    if(!Array.isArray(stored)||stored.length!==native.length||!native.length)return t;
+    const X=[0,...native,1],A=[0,...stored,1];
+    for(let i=0;i<X.length-1;i++){
+      if(t<=X[i+1]||i===X.length-2){
+        const span=X[i+1]-X[i];
+        return span>0?A[i]+(t-X[i])*(A[i+1]-A[i])/span:A[i];
+      }
+    }
+    return t;
   }
-  window.MotionEngine={presets,draw,phaseBounds};
+  window.MotionEngine={presets,draw,phaseBounds,nativeBounds,stageLabels,phaseKey};
 })();

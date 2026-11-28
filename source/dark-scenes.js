@@ -54,7 +54,7 @@
   }
   function input(k,c,w,h,progress,cursor,pulse,chrome=1,background=true){
     const scene=+c.scene,pw=inputWidth(w),left=(w-pw)/2,cy=h/2;
-    const ph=scene===5?c:c.placeholderStyle||c,st=scene===7?c.promptStyle||c:c;
+    const ph=scene===5?c:c.placeholderStyle||c,st=c;
     const source=String((scene===6?c.text:c.promptText)??'').replace(/\r\n?/g,'\n');
     const gs=progress?chars(source):[],shown=gs.slice(0,Math.floor(gs.length*progress));
     const maxText=pw-237,fs=Math.min(70,42*scale(st)),leading=fs*1.38;
