@@ -72,3 +72,7 @@ aside h2 { margin-bottom: 12px; }
 .tokenrow .picker{flex:0 0 96px;height:30px}
 .tokenrow button{width:26px;height:30px;border:1px solid var(--line);border-radius:4px;background:#242623;color:#b9beb2}
 #clearTokens{font-size:11px;color:#a9afa3;text-decoration:underline}
+
+/* Stage media can reference another storyboard card */
+.assetrow select{flex:0 0 116px;height:30px;font-size:11px;padding:0 4px}
+@media(max-width:760px){.assetrow select{flex:1 1 96px;min-width:0}}

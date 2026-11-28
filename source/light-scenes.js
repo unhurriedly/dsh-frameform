@@ -79,7 +79,7 @@
     const enter=step(beat,0,.22),exit=ix===count-1?0:step(beat,.83,1);
     g.save();g.globalAlpha*=enter*(1-exit);g.translate(cx,cy+14*(1-enter));g.scale(.92+.08*enter,.92+.08*enter);
     const ch=cw*9/16;shape(g,-cw/2,-ch/2,cw,ch,14);g.fillStyle='#e7e8e6';g.fill();g.clip();g.translate(-cw/2,-ch/2);
-    image(g,c.stageImages?.[ix],cw,ch);g.restore();
+    image(g,c.stageImages?.[ix]||c.stageSnapshots?.[ix],cw,ch);g.restore();
   }
   function summary(g,c,t,w,h,r){
     const {cx,cy,cw}=grid(w,h), rows=String(c.bullets??'完成响应式首页设计\n整合训练内容与视觉系统').split(/\r?\n/).map(s=>s.replace(/^\s*[-•]\s*/, '').trim()).filter(Boolean);
