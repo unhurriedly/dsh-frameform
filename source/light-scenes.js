@@ -91,7 +91,7 @@
     const px=x+30*scale,ink=c.color||'#252824',headingY=y+42*scale;
     logo(g,c,'codex',px+17*scale,headingY,34*scale);text(g,c.text||'为 1m 24s 工作',px+49*scale,headingY,30*scale,ink,c.weight||600,width-112*scale);
     rows.forEach((s,i)=>{g.save();g.globalAlpha*=step(t,.41+.20*i/rows.length,.59+.20*i/rows.length);const by=y+(89+i*43)*scale;g.beginPath();g.arc(px+5*scale,by,3.2*scale,0,Math.PI*2);g.fillStyle='#747a72';g.fill();text(g,s,px+25*scale,by,25*scale,ink,400,width-86*scale);g.restore();});
-    const fy=y+panel-31*scale;rect(g,px,fy-29*scale,width-60*scale,1,'#d9dcd6');g.globalAlpha*=step(t,.63,.83);text(g,`已编辑 ${c.fileCount??3} 个文件`,px,fy,22*scale,'#666c64',500,width-60*scale);g.restore();
+    const fy=y+panel-31*scale,footer=String(c.footer??`已编辑 ${c.fileCount??3} 个文件`);if(footer.trim()){g.globalAlpha*=step(t,.63,.83);const maxW=width-60*scale;let fs=22*scale;g.font=`500 ${fs}px ${CardFonts.family(g,font,false)}`;const fw=g.measureText(footer).width;if(fw>maxW)fs=Math.max(12*scale,fs*maxW/fw);rect(g,px,fy-29*scale,maxW,1,'#d9dcd6');text(g,footer,px,fy,fs,'#666c64',500,maxW)}g.restore();
   }
   window.drawLightScene=function(g,c,t,w,h){
     const sc=Number(c.scene);if(![8,9,10,11].includes(sc))return;

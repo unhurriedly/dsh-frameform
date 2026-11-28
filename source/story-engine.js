@@ -17,7 +17,7 @@
   const presets=rows.flatMap((row,i)=>{
     if(!row)return [];
     const [name,text,duration,phases]=row;
-    return {...original.presets[0],scene:i+1,name,text,duration,phases:phases.split('|'),bg:i>=2&&i<=6?'#131313':'#ffffff',color:i>=2&&i<=6?'#ffffff':'#242424',bullets:'完成健身应用着陆页布局\n整合参考图与视觉风格\n适配桌面和移动端',fileCount:3};
+    return {...original.presets[0],scene:i+1,name,text,duration,phases:phases.split('|'),bg:i>=2&&i<=6?'#131313':'#ffffff',color:i>=2&&i<=6?'#ffffff':'#242424',bullets:'完成健身应用着陆页布局\n整合参考图与视觉风格\n适配桌面和移动端',fileCount:3,footer:'已编辑 3 个文件'};
   });
   presets[0].textEffect='diagonal';
   presets.find(c=>c.scene===12).hint='旅行灵感 · 东京，日本';
