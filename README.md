@@ -24,7 +24,7 @@
 
 ## 开发与卸载
 
-`source/` 是可编辑源文件，`studio/index.html` 是已构建的离线工作台。使用 Node.js 从仓库根目录重新生成页面：
+`source/` 是可编辑源文件，`studio/index.html` 由构建脚本生成（不入库）。使用 Node.js 从仓库根目录重新生成页面：
 
 ```sh
 node source/build-story.cjs

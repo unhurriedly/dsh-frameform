@@ -44,4 +44,5 @@ for (const [key, files] of Object.entries(bundles)) {
 shell = shell.replace('__FOCUS_POSTER_DATA__', ()=>'data:image/jpeg;base64,'+fs.readFileSync('focus-poster.jpg').toString('base64'));
 const fontFaces = [['MiSans-Normal.woff2','MiSans','400'],['MiSans-Medium.woff2','MiSans','500'],['MiSans-Semibold.woff2','MiSans','600'],['Outfit.ttf','Outfit','100 900']].map(([file,name,weight])=>{const format=file.endsWith('ttf')?'truetype':'woff2';const data=fs.readFileSync(`frameform-fonts/${file}`).toString('base64');return `@font-face{font-family:"Frameform ${name}";font-style:normal;font-weight:${weight};src:url(data:font/${format==='truetype'?'ttf':format};base64,${data}) format("${format}")}`}).join('\n');
 shell=shell.replace('</style>',()=>fontFaces+'</style>');
+fs.mkdirSync('../studio',{recursive:true});
 fs.writeFileSync('../studio/index.html', shell);
