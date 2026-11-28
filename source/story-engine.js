@@ -48,11 +48,12 @@
   function animationTime(c,t){
     const stored=c.phaseTiming?.[phaseKey(c)],native=nativeBounds(c);
     if(!Array.isArray(stored)||stored.length!==native.length||!native.length)return t;
+    // Domain is the user's timeline (stored); range is the native keyframe timeline.
     const X=[0,...native,1],A=[0,...stored,1];
-    for(let i=0;i<X.length-1;i++){
-      if(t<=X[i+1]||i===X.length-2){
-        const span=X[i+1]-X[i];
-        return span>0?A[i]+(t-X[i])*(A[i+1]-A[i])/span:A[i];
+    for(let i=0;i<A.length-1;i++){
+      if(t<=A[i+1]||i===A.length-2){
+        const span=A[i+1]-A[i];
+        return span>0?X[i]+(t-A[i])*(X[i+1]-X[i])/span:X[i];
       }
     }
     return t;
