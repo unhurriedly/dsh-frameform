@@ -1,10 +1,10 @@
 # Frameform 动效工作台
 
-适用于 DeepSeek Harness 的本地视频分镜插件。自带 11 个可编辑场景，支持批量添加、重新排序、调整动作时长、桌面与手机画幅，以及单幕或整片 MP4 导出。Outfit 和 MiSans 独立选择，字体、模板与旅行卡片示例均随包提供。
+公开源码的 DeepSeek Harness 插件，本地运行、不上传素材。自带 11 个可编辑场景，支持批量添加、重新排序、调整动作时长、桌面与手机画幅，以及单幕或整片 MP4 导出。Outfit 和 MiSans 独立选择，字体、模板与旅行卡片示例均随包提供。
 
 ## 安装
 
-1. 使用有权限访问本私有仓库的 GitHub 账号克隆仓库：
+1. 克隆公开仓库（网络受限时也可以直接下载 ZIP 解压）：
 
    ```sh
    gh repo clone unhurriedly/dsh-frameform
